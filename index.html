@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMANG 2026 | Sipna College of Engineering & Technology</title>
+    
+    <!-- Visitor Count Script -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+      import { getFirestore, doc, getDoc, setDoc, updateDoc, increment }
+        from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyB3l2KIonM6gXMwaALwX83Or2uVvJ8lmj8",
+        authDomain: "yuvanand-2026.firebaseapp.com",
+        projectId: "yuvanand-2026",
+        storageBucket: "yuvanand-2026.appspot.com",
+        messagingSenderId: "691320531774",
+        appId: "1:691320531774:web:8a4554877dcaabbf535a6f"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      const counterRef = doc(db, "analytics", "visitors");
+
+      async function updateVisitor() {
+        const snap = await getDoc(counterRef);
+        const el = document.getElementById("visitorCount");
+
+        if (!el) {
+          // If element not found (React hasn't rendered yet), retry in 500ms
+          setTimeout(updateVisitor, 500);
+          return;
+        }
+
+        if (!snap.exists()) {
+          await setDoc(counterRef, { count: 1 });
+          el.innerText = "1";
+        } else {
+          await updateDoc(counterRef, { count: increment(1) });
+          el.innerText = snap.data().count + 1;
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", updateVisitor);
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- Main Application -->
+    <script type="module" src="/app.jsx"></script>
+</body>
+</html>
