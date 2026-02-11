@@ -12,9 +12,10 @@ import './style.css';
 import kalashImg from './assets/images/kalash.jpeg';
 import shraddhaImg from './assets/images/shraddha.jpeg';
 import asthaImg from './assets/images/astha.jpeg';
-import atharvImg from './assets/images/atharv.jpeg';
+import atharvImg from './assets/images/atharvk.jpeg';
 import snehalImg from './assets/images/snehal.jpeg';
 import placeholderImg from './assets/images/gs-boy.jpg';
+
 
 /* ================= DAY TOASTS ================= */
 const DayToasts = () => {
@@ -23,12 +24,12 @@ const DayToasts = () => {
 
   const toasts = [
     { id: 'confession', title: 'Psst...', desc: 'You can add a confession!', className: 'toast-confession', delay: 3000, isConfession: true },
-    { id: 'group', title: 'Group Day', desc: '11 Feb', className: 'toast-group-day', delay: 4500 },
+    { id: 'group', title: '📸 Album – Group Day', desc: '11 Feb', className: 'toast-group-day', delay: 4500, link: '/group-day-album' },
     { id: 'mismatch', title: 'Mismatch Day', desc: '12 Feb', className: 'toast-mismatch-day', delay: 6000 },
     { id: 'traditional', title: 'Traditional Day', desc: '13 Feb', className: 'toast-traditional-day', delay: 7500 },
     { id: 'bollywood', title: 'Bollywood Day', desc: '14 Feb', className: 'toast-bollywood-day', delay: 9000 },
     { id: 'signature', title: 'Signature Day', desc: '15 Feb', className: 'toast-signature-day', delay: 10500 },
-    { id: 'umang1', title: 'UMANG Day 1', desc: '16 Feb', className: 'toast-umang-day-1', delay: 12000 },
+    { id: 'umang1', title: '📸 Album – Day 1', desc: '16 Feb', className: 'toast-umang-day-1', delay: 12000, link: '/day1-album' },
     { id: 'umang2', title: 'UMANG Day 2!', desc: 'Add Photo on 17 Feb after 11 AM', className: 'toast-umang-day-2', delay: 13500 },
   ];
 
@@ -80,12 +81,18 @@ const DayToasts = () => {
         visibleToasts[toast.id] && (
           <div key={toast.id} className="confession-toast">
             <button className="toast-close" onClick={() => closeToast(toast.id)}>×</button>
-            {toast.isConfession ? (
-              <Link to="/confession" className="toast-content">
-                <div className="toast-icon">🤫</div>
+            {toast.isConfession || toast.link ? (
+              <Link to={toast.link || "/confession"} className="toast-content">
+                <div className="toast-icon">{toast.id === 'confession' ? '🤫' : '✨'}</div>
                 <div className="toast-text">
                   <span className="toast-title">{toast.title}</span>
                   <span className="toast-desc">{toast.desc}</span>
+                  {toast.link && (
+                    <div className="group-photo-link">
+                      <span className="link-icon">📸</span>
+                      <span className="link-text">View Album</span>
+                    </div>
+                  )}
                 </div>
               </Link>
             ) : (
@@ -94,18 +101,7 @@ const DayToasts = () => {
                 <div className="toast-text">
                   <span className="toast-title">{toast.title}</span>
                   <span className="toast-desc">{toast.desc}</span>
-                  {toast.id === 'group' && (
-                    <a 
-                      href="https://docs.google.com/forms/d/e/1FAIpQLSe6KNRGJ9zuyDS2f2WuqJwUXBq8PHgRAakyswgG7XGPnuL3Jw/viewform?usp=header" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="group-photo-link"
-                    >
-                      <span className="link-icon">📷</span>
-                      <span className="link-text">Add Group Photos</span>
-                    </a>
-                  )}
+                  {toast.id === 'group' && null}
                   {toast.id === 'mismatch' && (
                     <a 
                       href="https://docs.google.com/forms/d/e/1FAIpQLSfCOMj4NFEAVcPhVVrBdCf7DzR7mMAYwZAHPipBV6rOZCVqVA/viewform?usp=header" 
@@ -154,18 +150,7 @@ const DayToasts = () => {
                       <span className="link-text">Add Signature Photos</span>
                     </a>
                   )}
-                  {toast.id === 'umang1' && (
-                    <a 
-                      href="https://docs.google.com/forms/d/e/1FAIpQLSf9hcwC_T0aPFzpad7FFUa5Nz1VCARBgwJ4UcRcXdL41GcbCw/viewform?usp=header" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="group-photo-link"
-                    >
-                      <span className="link-icon">📷</span>
-                      <span className="link-text">Add UMANG Day 1 Photos</span>
-                    </a>
-                  )}
+                  {toast.id === 'umang1' && null}
                   {toast.id === 'umang2' && (
                     <a 
                       href="https://docs.google.com/forms/d/e/1FAIpQLSfK_Hq2v7Ddk4Da4ONzqQVaOBnhLiNHQUXHIyfpX-iAeOgNnw/viewform?usp=header" 
@@ -342,12 +327,12 @@ const Hero = () => {
 
 /* ================= TIMELINE ================= */
 const timelineDays = [
-  { title: "Group Day", date: "11 Feb", image: "/assets/anime/group.png", link: "https://docs.google.com/forms/d/e/1FAIpQLSe6KNRGJ9zuyDS2f2WuqJwUXBq8PHgRAakyswgG7XGPnuL3Jw/viewform?usp=header" },
-  { title: "Mismatch Day", date: "12 Feb", image: "/assets/anime/mismatch.png", link: "https://docs.google.com/forms/d/e/1FAIpQLSfCOMj4NFEAVcPhVVrBdCf7DzR7mMAYwZAHPipBV6rOZCVqVA/viewform?usp=header" },
+  { title: "Group Day", date: "11 Feb", image: "/assets/anime/group.png", link: "/group-day-album", isInternal: true, showPhotos: true },
+  { title: "Mismatch Day", date: "12 Feb", image: "/assets/anime/mismatch.png", link: "https://docs.google.com/forms/d/e/1FAIpQLSe6KNRGJ9zuyDS2f2WuqJwUXBq8PHgRAakyswgG7XGPnuL3Jw/viewform?usp=header" },
   { title: "Traditional Day", date: "13 Feb", image: "/assets/anime/traditional.png", link: "https://docs.google.com/forms/d/e/1FAIpQLSdit-u3GKCFm6BG8IxVt6Dw2DiqyUsggDtsXCKPlU3MfvomoA/viewform?usp=header" },
   { title: "Bollywood Day", date: "14 Feb", image: "/assets/anime/bollywood.png", link: "https://docs.google.com/forms/d/e/1FAIpQLSd1zrOmOLmVgTTP7fvaESoY35SVx8VMkSOVshTNc8vmTAjfLg/viewform?usp=header" },
   { title: "Signature Day", date: "15 Feb", image: "/assets/anime/signature.png", link: "https://docs.google.com/forms/d/e/1FAIpQLScNHLRQre72eUGqozzCnf6hEwb2n09bFgXRi_7pNViyeALgfg/viewform?usp=header" },
-  { title: "UMANG Day 1", date: "16 Feb", image: "/assets/anime/umang1.png", link: "https://docs.google.com/forms/d/e/1FAIpQLSf9hcwC_T0aPFzpad7FFUa5Nz1VCARBgwJ4UcRcXdL41GcbCw/viewform?usp=header" },
+  { title: "UMANG Day 1", date: "16 Feb", image: "/assets/anime/umang1.png", link: "/day1-album", isInternal: true, showPhotos: true },
   { title: "UMANG Day 2", date: "17 Feb", image: "/assets/anime/umang2.jpg", link: "https://docs.google.com/forms/d/e/1FAIpQLSfK_Hq2v7Ddk4Da4ONzqQVaOBnhLiNHQUXHIyfpX-iAeOgNnw/viewform?usp=header" },
 ];
 
@@ -483,6 +468,7 @@ const Timeline = () => {
                 <div className="card-content">
                   <h3>{d.title}</h3>
                   <p className="event-date">{d.date}</p>
+                  {d.showPhotos && <span className="album-badge">Album 📸</span>}
                 </div>
               </div>
             );
@@ -490,14 +476,20 @@ const Timeline = () => {
             return (
               <div key={i} className={`timeline-col ${isTop ? "col-top" : "col-bottom"}`}>
                 {d.link ? (
-                  <a 
-                    href={d.link} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
-                  >
-                    {CardContent}
-                  </a>
+                  d.isInternal ? (
+                    <Link to={d.link} style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
+                      {CardContent}
+                    </Link>
+                  ) : (
+                    <a 
+                      href={d.link} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
+                    >
+                      {CardContent}
+                    </a>
+                  )
                 ) : (
                   CardContent
                 )}
@@ -1023,6 +1015,73 @@ const DevelopersPage = () => {
   );
 };
 
+/* ================= GROUP DAY ALBUM ================= */
+// Dynamic Image Import for Group Day
+const groupDayImages = import.meta.glob('./assets/albums/group-day/*.{png,jpg,jpeg,PNG,JPG,JPEG}', { eager: true });
+
+const GroupDayAlbum = () => {
+  // Convert dynamic imports to photos array
+  const photos = Object.entries(groupDayImages).map(([path, module], index) => ({
+    id: `gd${index}`,
+    url: module.default || module
+  }));
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const isBig = (index) => {
+    return index % 7 === 0 || index % 7 === 3;
+  };
+
+  return (
+    <div className="album-page-wrapper">
+      <Header />
+      
+      <section className="album-hero">
+        <div className="sparkles"></div>
+        <h1 className="album-title-animated">
+          <span className="title-word">GROUP</span>
+          <span className="title-word">DAY</span>
+          <span className="title-word">ALBUM</span>
+        </h1>
+        <p className="album-subtitle">Capturing the festive spirit of UMANG 2026</p>
+      </section>
+
+      <div className="album-container">
+        {photos.length === 0 ? (
+          <div className="empty-album">
+            <div className="empty-icon">📸</div>
+            <p>No photos uploaded yet. Be the first to share!</p>
+          </div>
+        ) : (
+          <div className="album-masonry">
+            {photos.map((photo, index) => (
+              <div 
+                key={photo.id} 
+                className={`album-item ${isBig(index) ? 'item-big' : 'item-standard'}`}
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="album-card-glass">
+                  <div className="album-image-wrapper">
+                    <img 
+                              src={photo.url} 
+                              alt={`Group Day Memory ${index + 1}`} 
+                              className="album-img"
+                            />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <Footer />
+    </div>
+  );
+};
+
 /* ================= CONFESSION BOX ================= */
 const ConfessionBox = () => {
   const [text, setText] = useState("");
@@ -1369,65 +1428,35 @@ const Developers = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const devTeam = [
-    { name: "Kalashsingh Solanke", image: null },
-    { name: "Shraddha Koturwar", image: null },
-    { name: "Astha Jaiswal", image: null },
-    { name: "Atharv Katade", image: null },
-    { name: "Snehal Dhage", image: null }
+  const developers = [
+    { name: "Kalashsingh Solanke", image: kalashImg },
+    { name: "Shraddha Koturwar", image: shraddhaImg },
+    { name: "Astha Jaiswal", image: asthaImg },
+    { name: "Atharv Katade", image: atharvImg },
+    { name: "Snehal Dhage", image: snehalImg }
   ];
 
   return (
     <>
       <Header />
-      <div className="dev-page" style={{paddingTop: '120px', minHeight: '100vh', paddingBottom: '50px', background: 'var(--cream)'}}>
-        <div className="container" style={{maxWidth: '1200px', margin: '0 auto', padding: '0 20px'}}>
-          <h2 className="section-title" style={{textAlign: 'center', color: 'var(--maroon)', marginBottom: '50px', fontFamily: 'var(--font-heading)'}}>Meet the Developers</h2>
-          
-          {/* Developers Grid */}
-          <div className="dev-grid" style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            gap: '40px',
-            maxWidth: '1000px',
-            margin: '0 auto'
-          }}>
-            {devTeam.map((member, i) => (
-              <div key={i} className="dev-card">
-                {/* GS Style Image */}
-                <div 
-                  className="gs-photo" 
-                  style={{
-                    width: '220px',
-                    height: '220px',
-                    borderRadius: '50%',
-                    backgroundColor: '#ddd',
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center top',
-                    marginBottom: '25px',
-                    border: '4px solid var(--gold)',
-                    boxShadow: '0 15px 35px rgba(122, 12, 12, 0.15)',
-                    backgroundImage: member.image ? `url(${member.image})` : 'none'
-                  }}
-                ></div>
-                
-                {/* Name */}
-                <div className="gs-name" style={{ 
-                  fontSize: '1.2rem', 
-                  marginBottom: 0,
-                  textAlign: 'center',
-                  color: 'var(--maroon)',
-                  fontWeight: '600',
-                  fontFamily: 'var(--font-heading)'
-                }}>
-                  {member.name}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <div className="team-section"> 
+        <h2>Developers Team</h2> 
+      
+        <div className="developer-circle-container"> 
+          {developers.map((dev, index) => ( 
+            <div key={index} className="developer-circle-card"> 
+              <div className="developer-circle-image-wrapper"> 
+                <img 
+                  src={dev.image} 
+                  alt={dev.name} 
+                  className="developer-circle-image" 
+                /> 
+              </div> 
+              <p className="developer-name">{dev.name}</p> 
+            </div> 
+          ))} 
+        </div> 
+      </div> 
       <Footer />
     </>
   );
@@ -1470,6 +1499,73 @@ const ConfessionPage = () => {
   );
 };
 
+/* ================= DAY 1 ALBUM ================= */
+// Dynamic Image Import for Day 1
+const day1Images = import.meta.glob('./assets/albums/day1/*.{png,jpg,jpeg,PNG,JPG,JPEG}', { eager: true });
+
+const Day1Album = () => {
+  // Convert dynamic imports to photos array
+  const photos = Object.entries(day1Images).map(([path, module], index) => ({
+    id: `d1_${index}`,
+    url: module.default || module
+  }));
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const isBig = (index) => {
+    return index % 7 === 0 || index % 7 === 3;
+  };
+
+  return (
+    <div className="album-page-wrapper">
+      <Header />
+      
+      <section className="album-hero">
+        <div className="sparkles"></div>
+        <h1 className="album-title-animated">
+          <span className="title-word">UMANG</span>
+          <span className="title-word">DAY 1</span>
+          <span className="title-word">ALBUM</span>
+        </h1>
+        <p className="album-subtitle">Cherishing the first day memories of UMANG 2026</p>
+      </section>
+
+      <div className="album-container">
+        {photos.length === 0 ? (
+          <div className="empty-album">
+            <div className="empty-icon">📸</div>
+            <p>No photos uploaded yet. Be the first to share!</p>
+          </div>
+        ) : (
+          <div className="album-masonry">
+            {photos.map((photo, index) => (
+              <div 
+                key={photo.id} 
+                className={`album-item ${isBig(index) ? 'item-big' : 'item-standard'}`}
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="album-card-glass">
+                  <div className="album-image-wrapper">
+                    <img 
+                              src={photo.url} 
+                              alt={`Day 1 Memory ${index + 1}`} 
+                              className="album-img"
+                            />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <Footer />
+    </div>
+  );
+};
+
 /* ================= MAIN APP COMPONENT ================= */
 const App = () => {
   return (
@@ -1478,6 +1574,8 @@ const App = () => {
         <Route path="/" element={<Home />} />
         <Route path="/developers" element={<Developers />} />
         <Route path="/confession" element={<ConfessionBox />} />
+        <Route path="/group-day-album" element={<GroupDayAlbum />} />
+        <Route path="/day1-album" element={<Day1Album />} />
         <Route path="/admin-login" element={<AdminLogin />} />
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
       </Routes>
